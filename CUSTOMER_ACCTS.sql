@@ -199,5 +199,18 @@ PROCEDURE PR_UPD_ACC(pi_upd in ACCOUNTS%ROWTYPE) IS
 		CLOSE c_rec;  
 	RETURN V_rec;  
 	END fn_get_random_num; 
+
+
+    FUNCTION fn_get_num RETURN VARCHAR2 IS 
+		V_rec VARCHAR2(20);  
+        CURSOR c_rec IS 
+        select translate(dbms_random.string('a', 8), 'abcXYZ', '1234567890')  
+        from dual; 
+    BEGIN  
+		OPEN  c_rec;  
+		FETCH c_rec INTO V_rec; 
+		CLOSE c_rec;  
+	RETURN V_rec;  
+	END fn_get_num; 
 --  
 END PK_CUS_ACCOUNTS;
