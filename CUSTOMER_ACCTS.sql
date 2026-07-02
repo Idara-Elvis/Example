@@ -117,7 +117,7 @@ PROCEDURE PR_UPD_ACC(pi_upd in ACCOUNTS%ROWTYPE) IS
         							v_rec.ACCT_BAL			:= NVL(v_rec.ACCT_BAL, v_rec.ACCT_BAL);  
         							v_rec.CUS_K				:= NVL(pi_upd.CUS_K, v_rec.CUS_K);  
         							v_rec.ACCT_TYP			:= NVL(pi_upd.ACCT_TYP, v_rec.ACCT_TYP); 
-        							v_rec.BVN   			:= NVL(pi_upd.BVN, v_rec.BVN);
+        							v_rec.BVN           	:= NVL(pi_upd.BVN, v_rec.BVN);
         							v_rec.BLOCK_ACCT		:= NVL(pi_upd.BLOCK_ACCT, v_rec.BLOCK_ACCT);
         							v_rec.DATE_OPENED	    := NVL(pi_upd.DATE_OPENED, v_rec.DATE_OPENED); 
         					----  
@@ -186,7 +186,18 @@ PROCEDURE PR_UPD_ACC(pi_upd in ACCOUNTS%ROWTYPE) IS
 		FETCH c_rec INTO V_rec; 
 		CLOSE c_rec;  
 	RETURN V_rec;  
-	END fn_get_random;  
+	END fn_get_random; 
+--
+    FUNCTION fn_get_random_num RETURN VARCHAR2 IS 
+		V_rec VARCHAR2(20);  
+        CURSOR c_rec IS 
+        select translate(dbms_random.string('a', 8), 'abcXYZ', '1234567890')  
+        from dual; 
+    BEGIN  
+		OPEN  c_rec;  
+		FETCH c_rec INTO V_rec; 
+		CLOSE c_rec;  
+	RETURN V_rec;  
+	END fn_get_random_num; 
 --  
 END PK_CUS_ACCOUNTS;
-/
